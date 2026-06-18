@@ -1,0 +1,5 @@
+langchain==1.2.15
+
+sqlalchemy
+pymysql
+loguru
