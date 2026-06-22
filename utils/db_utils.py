@@ -127,7 +127,7 @@ class MySQLDatabaseManager:
         try:
             with self.engine.connect() as connection:
                 result = connection.execute(text(query))
-                
+                # Get the column names from the result
                 columns = result.keys()
                 # Fetch the first 100 rows of the result, avoid memory issues with large datasets
                 rows = result.fetchmany(100)
@@ -146,6 +146,7 @@ class MySQLDatabaseManager:
                                 json.dumps(row[i])
                             row_dict[col] = row[i]
                         except (TypeError, ValueError):
+                            # If not serializable, convert to string
                             row_dict[col] = str(row[i])
                     result_data.append(row_dict)
                 

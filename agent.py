@@ -7,13 +7,6 @@ from utils.env_utils import LMSTUDIO_API_KEY, LMSTUDIO_BASE_URL
 from utils.db_utils import MySQLDatabaseManager
 from tools.text2sql_tools import ListTablesTool, TableSchemaTool, SQLQueryTool, SQLQueryCheckerTool
 
-llm = init_chat_model(
-    model="qwen/qwen3.5-9b",
-    model_provider="openai",
-    api_key=LMSTUDIO_API_KEY,
-    base_url=LMSTUDIO_BASE_URL,
-)
-
 def get_tools(host: str, port: int, username: str, password: str, database: str) -> list[BaseTool]:
 
     connection_string = f"mysql+pymysql://{username}:{password}@{host}:{port}/{database}?charset=utf8mb4"
@@ -27,6 +20,13 @@ def get_tools(host: str, port: int, username: str, password: str, database: str)
     ]
     
     return tools
+
+llm = init_chat_model(
+    model="google/gemma-4-26b-a4b",
+    model_provider="openai",
+    api_key=LMSTUDIO_API_KEY,
+    base_url=LMSTUDIO_BASE_URL,
+)
 
 tools = get_tools(
     host="127.0.0.1",
@@ -68,8 +68,9 @@ agent = create_agent(
 )
 
 
-for step in agent.stream(
-    input={'messages': [{'role': 'user', 'content': "数据库中有多少个部门，每个部门有多少员工？"}]},
-    stream_mode="values"
-):
-    step['messages'][-1].pretty_print()  # 打印每一步的消息内容
+if __name__ == "__main__":
+    for step in agent.stream(
+        input={'messages': [{'role': 'user', 'content': "数据库中有多少个部门，每个部门有多少员工？"}]},
+        stream_mode="values"
+    ):
+        step['messages'][-1].pretty_print()  # 打印每一步的消息内容

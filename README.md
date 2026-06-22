@@ -2,12 +2,15 @@
 
 ## 项目简介
 
-这是一个简单的 text-to-SQL 示例代理项目；主要用于展示如何把自然语言查询转换成 SQL 并与数据库交互。项目包含一个主入口 `agent.py`，以及若干工具和实用函数。
+这是一个简单的 text-to-SQL 代理项目；主要用于把自然语言查询转换成 SQL 并与数据库交互。
+
+![Web UI](assets/web_UI.png)
 
 ## 目录结构（关键文件）
 
-- `agent.py` — 程序入口，启动代理的主逻辑。
-- `tools/text2sql_tools.py` — text2sql 相关工具与转换逻辑。
+- `app.py` — Web UI入口，提供用户交互界面。
+- `agent.py` — 核心代理逻辑。
+- `tools/text2sql_tools.py` — text2sql相关工具与转换逻辑。
 - `utils/db_utils.py` — 数据库连接与执行工具。
 - `utils/env_utils.py` — 环境变量与配置加载工具。
 - `utils/log_utils.py` — 日志相关工具。
@@ -25,7 +28,7 @@ pip install -r requirements.txt
 
 ```bash
 conda activate langchain_v1.2
-python agent.py
+streamlit run app.py
 ```
 
 ## 配置说明

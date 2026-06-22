@@ -1,5 +1,9 @@
 langchain==1.2.15
+pydantic==2.12.5
 
 sqlalchemy
 pymysql
 loguru
+
+# Web Demo
+streamlit
